@@ -85,7 +85,7 @@ export const confirmBusinessSelection = createServerFn({ method: "POST" })
           official_business_name: l.name,
           google_place_id: l.placeId,
           place_source: l.isSample ? "sample" : "google_places",
-          place_payload: l.raw,
+          place_payload: l.raw ?? {},
           website_domain: l.websiteDomain ?? null,
           website_url: l.websiteUrl ?? null,
           phone: l.phone ?? null,
@@ -128,7 +128,7 @@ export const confirmBusinessSelection = createServerFn({ method: "POST" })
       google_place_id: l.placeId,
       display_name: l.name,
       formatted_address: l.formattedAddress,
-      raw: l.raw,
+      raw: l.raw ?? {},
       scan_scope: data.scanScope,
     });
 

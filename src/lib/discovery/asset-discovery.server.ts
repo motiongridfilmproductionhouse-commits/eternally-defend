@@ -312,7 +312,7 @@ export async function runAssetDiscoveryJob(
         status: "failed",
         stage: "failed",
         error: message.slice(0, 500),
-        diagnostics: { ...(job.diagnostics as object), ...diagnostics } as Json,
+        diagnostics: { ...(job.diagnostics as object), ...diagnostics } as NonNullable<Json>,
         completed_at: new Date().toISOString(),
       })
       .eq("id", jobId);
@@ -368,7 +368,7 @@ export async function runAssetDiscoveryJob(
 
   await supabase
     .from("asset_discovery_jobs")
-    .update({ stage: "verifying", candidates_discovered: discovered, diagnostics: diagnostics as Json })
+    .update({ stage: "verifying", candidates_discovered: discovered, diagnostics: diagnostics as NonNullable<Json> })
     .eq("id", jobId);
 
   // Verify every candidate for this asset that has not been decided yet.
@@ -474,7 +474,7 @@ export async function runAssetDiscoveryJob(
         distance: attempt.verification?.distance ?? null,
         algorithm: attempt.verification?.algorithm ?? null,
         match_reason: outcome.matchReason,
-        hashes: (attempt.verification?.candidateHashes ?? {}) as unknown as Json,
+        hashes: (attempt.verification?.candidateHashes ?? {}) as unknown as NonNullable<Json>,
         signals: {
           confidence: outcome.confidence,
           confidence_band: outcome.confidenceBand,
@@ -509,7 +509,7 @@ export async function runAssetDiscoveryJob(
       candidates_verified: verified,
       candidates_rejected: rejected,
       matches_created: matchesCreated,
-      diagnostics: diagnostics as Json,
+      diagnostics: diagnostics as NonNullable<Json>,
       completed_at: new Date().toISOString(),
     })
     .eq("id", jobId);
