@@ -87,6 +87,7 @@ const navigationCategories: NavCategory[] = [
       { label: "Deepfake Protection", to: "/deepfake-protection" as const, description: "Detection, verification and response." },
       { label: "Impersonation Protection", to: "/ai-impersonation" as const, description: "Fake accounts, cloned voices and scams." },
       { label: "Fake Account Removal", to: "/fake-account-removal" as const, description: "Verified escalation of impersonation accounts." },
+      { label: "Social Media Account Recovery", to: "/social-media-account-recovery" as const, description: "Enterprise recovery and creator account protection." },
       { label: "Online Reputation Protection", to: "/online-reputation-protection" as const, description: "Evidence-led response to defamatory content." },
       { label: "Public Figure Protection", to: "/public-figure-protection" as const, description: "Public figures, executives and creators." },
       { label: "Enterprise Protection", to: "/enterprise-protection" as const, description: "Executives, brands and institutions." },
@@ -243,10 +244,10 @@ function SolutionsMegaContent() {
   const { openEnquiryModal } = useEnquiryModal();
   const category = navigationCategories[1];
   return (
-    <div className="grid h-full grid-cols-[1.3fr_1fr] gap-10">
+    <div className="grid h-full grid-cols-[1.65fr_1fr] gap-10">
       <div>
         <MegaEyebrow>{category.label}</MegaEyebrow>
-        <ul className="mt-3 flex flex-col gap-0.5">
+        <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-0.5">
           {category.items.map((item) => (
             <li key={item.label}>
               <NavigationMenuPrimitive.Link asChild>
@@ -643,6 +644,7 @@ export function PublicFooter() {
         { label: "Deepfake Protection", to: "/deepfake-protection" as const },
         { label: "Impersonation Protection", to: "/ai-impersonation" as const },
         { label: "Fake Account Removal", to: "/fake-account-removal" as const },
+        { label: "Social Media Account Recovery", to: "/social-media-account-recovery" as const },
         { label: "Reputation Protection", to: "/online-reputation-protection" as const },
         { label: "Public Figure Protection", to: "/public-figure-protection" as const },
         { label: "Enterprise Protection", to: "/enterprise-protection" as const },

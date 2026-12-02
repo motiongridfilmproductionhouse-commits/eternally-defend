@@ -30,6 +30,7 @@ import { cn } from "@/lib/utils";
 import { CountUpMetric } from "@/components/public/CountUpMetric";
 import { PlatformLogos } from "@/components/public/PlatformLogos";
 import { EternaLogo, PublicFooter, PublicHeader } from "@/components/public/PublicSite";
+import { AccountRecoveryOfferings } from "@/components/public/AccountRecoveryOfferings";
 import { RemovalPortalModal } from "@/components/public/removal/RemovalPortalModal";
 import {
   EnquiryButton,
@@ -94,6 +95,7 @@ const keyPages = [
   ["Deepfake Protection", "/deepfake-protection"],
   ["Monitoring", "/monitoring"],
   ["Impersonation Protection", "/ai-impersonation"],
+  ["Social Media Account Recovery", "/social-media-account-recovery"],
   ["Online Reputation Protection", "/online-reputation-protection"],
   ["Incident Response", "/incident-response"],
   ["Public Figure Protection", "/public-figure-protection"],
@@ -658,6 +660,27 @@ function LandingPageContent() {
                 ))}
               </ul>
             </nav>
+            <div
+              id="account-recovery"
+              data-landing-reveal
+              className="mt-16 border-t border-landing-line pt-16"
+            >
+              <p className="landing-kicker">Social Media Account Recovery</p>
+              <h3 className="mt-4 max-w-3xl text-3xl font-medium md:text-5xl">
+                Account recovery for enterprises and annual protection for creators &amp; public figures.
+              </h3>
+              <p className="mt-4 max-w-2xl text-sm leading-6 text-landing-muted">
+                Dedicated support for business-owned social accounts and proactive annual protection
+                for creators, influencers, public figures and celebrities.
+              </p>
+              <div className="mt-10">
+                <AccountRecoveryOfferings
+                  sourcePage="homepage-account-recovery"
+                  showPageLink
+                  cardHeadingTag="h4"
+                />
+              </div>
+            </div>
           </div>
         </section>
 

@@ -32,6 +32,7 @@ export const PUBLIC_PATHS: ReadonlySet<string> = new Set([
   "/acceptable-use",
   "/remove-content",
   "/fake-account-removal",
+  "/social-media-account-recovery",
   "/newsroom",
   "/track-case",
   "/impersonation-protection",

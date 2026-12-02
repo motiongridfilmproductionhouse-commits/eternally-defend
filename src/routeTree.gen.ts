@@ -43,6 +43,7 @@ import { Route as RemoveContentRouteImport } from './routes/remove-content'
 import { Route as RequestProtectionRouteImport } from './routes/request-protection'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SecurityRouteImport } from './routes/security'
+import { Route as SocialMediaAccountRecoveryRouteImport } from './routes/social-media-account-recovery'
 import { Route as StaffRouteImport } from './routes/staff'
 import { Route as StudentDigitalSafetyRouteImport } from './routes/student-digital-safety'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -334,6 +335,12 @@ const SecurityRoute = SecurityRouteImport.update({
   path: '/security',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SocialMediaAccountRecoveryRoute =
+  SocialMediaAccountRecoveryRouteImport.update({
+    id: '/social-media-account-recovery',
+    path: '/social-media-account-recovery',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const StaffRoute = StaffRouteImport.update({
   id: '/staff',
   path: '/staff',
@@ -1041,6 +1048,7 @@ export interface FileRoutesByFullPath {
   '/request-protection': typeof RequestProtectionRoute
   '/research': typeof ResearchRoute
   '/security': typeof SecurityRoute
+  '/social-media-account-recovery': typeof SocialMediaAccountRecoveryRoute
   '/staff': typeof StaffRouteWithChildren
   '/student-digital-safety': typeof StudentDigitalSafetyRoute
   '/terms': typeof TermsRoute
@@ -1195,6 +1203,7 @@ export interface FileRoutesByTo {
   '/request-protection': typeof RequestProtectionRoute
   '/research': typeof ResearchRoute
   '/security': typeof SecurityRoute
+  '/social-media-account-recovery': typeof SocialMediaAccountRecoveryRoute
   '/student-digital-safety': typeof StudentDigitalSafetyRoute
   '/terms': typeof TermsRoute
   '/track-case': typeof TrackCaseRoute
@@ -1350,6 +1359,7 @@ export interface FileRoutesById {
   '/request-protection': typeof RequestProtectionRoute
   '/research': typeof ResearchRoute
   '/security': typeof SecurityRoute
+  '/social-media-account-recovery': typeof SocialMediaAccountRecoveryRoute
   '/staff': typeof StaffRouteWithChildren
   '/student-digital-safety': typeof StudentDigitalSafetyRoute
   '/terms': typeof TermsRoute
@@ -1506,6 +1516,7 @@ export interface FileRouteTypes {
     | '/request-protection'
     | '/research'
     | '/security'
+    | '/social-media-account-recovery'
     | '/staff'
     | '/student-digital-safety'
     | '/terms'
@@ -1660,6 +1671,7 @@ export interface FileRouteTypes {
     | '/request-protection'
     | '/research'
     | '/security'
+    | '/social-media-account-recovery'
     | '/student-digital-safety'
     | '/terms'
     | '/track-case'
@@ -1814,6 +1826,7 @@ export interface FileRouteTypes {
     | '/request-protection'
     | '/research'
     | '/security'
+    | '/social-media-account-recovery'
     | '/staff'
     | '/student-digital-safety'
     | '/terms'
@@ -1971,6 +1984,7 @@ export interface RootRouteChildren {
   RequestProtectionRoute: typeof RequestProtectionRoute
   ResearchRoute: typeof ResearchRoute
   SecurityRoute: typeof SecurityRoute
+  SocialMediaAccountRecoveryRoute: typeof SocialMediaAccountRecoveryRoute
   StaffRoute: typeof StaffRouteWithChildren
   StudentDigitalSafetyRoute: typeof StudentDigitalSafetyRoute
   TermsRoute: typeof TermsRoute
@@ -2280,6 +2294,13 @@ declare module '@tanstack/react-router' {
       path: '/security'
       fullPath: '/security'
       preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/social-media-account-recovery': {
+      id: '/social-media-account-recovery'
+      path: '/social-media-account-recovery'
+      fullPath: '/social-media-account-recovery'
+      preLoaderRoute: typeof SocialMediaAccountRecoveryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/staff': {
@@ -3309,6 +3330,7 @@ const rootRouteChildren: RootRouteChildren = {
   RequestProtectionRoute: RequestProtectionRoute,
   ResearchRoute: ResearchRoute,
   SecurityRoute: SecurityRoute,
+  SocialMediaAccountRecoveryRoute: SocialMediaAccountRecoveryRoute,
   StaffRoute: StaffRouteWithChildren,
   StudentDigitalSafetyRoute: StudentDigitalSafetyRoute,
   TermsRoute: TermsRoute,
@@ -3424,13 +3446,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
